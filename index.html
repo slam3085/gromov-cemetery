@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5eee3">
+  <meta name="description" content="Интерактивный план Громовского старообрядческого кладбища в Санкт-Петербурге. Семь музейных табличек в PDF.">
+  <title>Громовское старообрядческое кладбище · Музейные таблички</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5eee3;
+      --ink: #2b251f;
+      --muted: #62554b;
+      --line: #d3c4b3;
+      --wine: #702737;
+      --teal: #375b5b;
+      --white: #fffbf3;
+      font: 16px/1.5 "PT Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .page { width: min(100% - 48px, 1300px); margin: 0 auto; padding: clamp(28px, 5vw, 66px) 0 28px; }
+    header { border-bottom: 1px solid var(--line); padding-bottom: 22px; margin-bottom: 26px; }
+    h1, h2 { margin: 0; font-family: "PT Serif", Georgia, serif; font-weight: 400; line-height: 1.1; }
+    h1 { font-size: clamp(2rem, 5vw, 4.4rem); max-width: 15em; }
+    h2 { font-size: 1.6rem; }
+    .subtitle { margin: 10px 0 0; color: var(--muted); font-size: clamp(1rem, 2vw, 1.14rem); }
+    .layout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(265px, 3fr); gap: 30px; align-items: start; }
+    figure { margin: 0; min-width: 0; }
+    .map { display: block; position: relative; isolation: isolate; aspect-ratio: 780 / 571; background: #e5dfd1; }
+    .map img, .leaders { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .map img { object-fit: fill; }
+    .leaders { pointer-events: none; }
+    .leader, .halo { fill: none; vector-effect: non-scaling-stroke; }
+    .leader { stroke: #42292d; stroke-width: 1.35; }
+    .halo { stroke: var(--white); stroke-width: 3.3; }
+    .anchor circle { fill: #42292d; stroke: var(--white); stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .pin {
+      position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+      display: grid; place-items: center; min-width: 42px; min-height: 42px; border-radius: 50%;
+      text-decoration: none; color: var(--white); background: var(--wine);
+      border: 2px solid var(--white); box-shadow: 0 1px 4px #30262470;
+      font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1;
+    }
+    .pin.lost { color: var(--wine); background: var(--white); border-color: var(--wine); }
+    .pin.zone { border-style: dashed; }
+    .pin.context { background: var(--teal); }
+    .pin:hover { background: var(--ink); color: var(--white); z-index: 2; }
+    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; z-index: 3; }
+    .road {
+      position: absolute; left: 2%; padding: 2px 5px; margin: 0;
+      color: var(--ink); background: #fffbf3ec; font-size: .75rem; pointer-events: none;
+    }
+    .road-north { top: 18%; }
+    .road-west { bottom: 4%; }
+    figcaption { font-size: .83rem; color: var(--muted); margin-top: 10px; }
+    nav h2 { padding: 2px 0 11px; }
+    .stops { padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--line); }
+    .stops a {
+      display: grid; align-items: center; grid-template-columns: 32px minmax(0, 1fr) auto;
+      gap: 10px; min-height: 51px; padding: 8px 0; border-bottom: 1px solid var(--line);
+      text-decoration: none; color: var(--ink);
+    }
+    .stops a:hover { color: var(--wine); background: #eee3d6; }
+    .number {
+      display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; font-size: .82rem;
+      color: var(--white); background: var(--wine); border: 1px solid var(--wine); font-variant-numeric: tabular-nums;
+    }
+    .lost .number { color: var(--wine); background: var(--white); }
+    .zone .number { border-style: dashed; }
+    .context .number { background: var(--teal); border-color: var(--teal); }
+    .format { color: var(--muted); font-size: .72rem; white-space: nowrap; }
+    @media (max-width: 880px) {
+      .layout { grid-template-columns: 1fr; gap: 24px; }
+    }
+    @media (max-width: 480px) {
+      .page { width: calc(100% - 32px); }
+      .pin { min-width: 33px; min-height: 33px; }
+      .pin::after { content: ""; position: absolute; inset: -5px; }
+      .road { font-size: .68rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Громовское старообрядческое кладбище</h1>
+      <p class="subtitle">Выберите точку на плане, чтобы открыть музейную табличку в PDF.</p>
+    </header>
+    <div class="layout">
+      <figure>
+        <div class="map">
+          <img src="./plan.webp" width="1054" height="771" alt="Опорный план кладбища и бывшего епархиального центра">
+          <svg class="leaders" viewBox="115 231 780 571" preserveAspectRatio="none" aria-hidden="true">
+      <path class="halo" d="M491 286L519 329 M647 494L587 492 M437 477L454 523 M624 276L601 322 M689 373L630 375 M544 568L504 530 M312 657L374 645"/>
+      <path class="leader" d="M491 286L519 329 M647 494L587 492 M437 477L454 523 M624 276L601 322 M689 373L630 375 M544 568L504 530 M312 657L374 645"/>
+      <g class="anchor">
+        <circle cx="519" cy="329" r="3"/><circle cx="587" cy="492" r="3"/><circle cx="454" cy="523" r="3"/>
+        <circle cx="601" cy="322" r="3"/><circle cx="630" cy="375" r="3"/><circle cx="504" cy="530" r="3"/><circle cx="374" cy="645" r="3"/>
+      </g>
+    </svg>
+          <p class="road road-north">Старообрядческая ул.</p>
+          <p class="road road-west">Митрофаньевское шоссе</p>
+          <a class="pin site" style="--x:48.21%;--y:9.63%" href="./01-main-gate.pdf" target="_blank" rel="noopener" aria-label="01. Главные ворота — открыть PDF в новой вкладке">1</a>
+          <a class="pin site" style="--x:68.21%;--y:46.06%" href="./02-pokrovsky-cathedral.pdf" target="_blank" rel="noopener" aria-label="02. Покровский собор — открыть PDF в новой вкладке">2</a>
+          <a class="pin lost" style="--x:41.28%;--y:43.08%" href="./03-wooden-assumption-church.pdf" target="_blank" rel="noopener" aria-label="03. Деревянная Успенская церковь — открыть PDF в новой вкладке">3</a>
+          <a class="pin lost zone" style="--x:65.26%;--y:7.88%" href="./04-diocesan-center.pdf" target="_blank" rel="noopener" aria-label="04. Епархиальный центр — открыть PDF в новой вкладке">4</a>
+          <a class="pin site" style="--x:73.59%;--y:24.87%" href="./05-assumption-church.pdf" target="_blank" rel="noopener" aria-label="05. Действующий Успенский храм — открыть PDF в новой вкладке">5</a>
+          <a class="pin context" style="--x:55.00%;--y:59.02%" href="./06-bishops-burial-site.pdf" target="_blank" rel="noopener" aria-label="06. Архиерейское место — открыть PDF в новой вкладке">6</a>
+          <a class="pin context" style="--x:25.26%;--y:74.61%" href="./07-historic-pond.pdf" target="_blank" rel="noopener" aria-label="07. Исторический пруд — открыть PDF в новой вкладке">7</a>
+        </div>
+        <figcaption>Основа карты — опорный план ГИКЭ от 7 сентября 2026 года, стр. 360. Точка 04 показывает ориентировочную зону бывшего епархиального центра.</figcaption>
+      </figure>
+      <nav aria-labelledby="stops-title">
+        <h2 id="stops-title">Остановки</h2>
+        <ol class="stops">
+          <li><a class="site" href="./01-main-gate.pdf" target="_blank" rel="noopener" aria-label="01. Главные ворота — открыть PDF в новой вкладке"><span class="number" aria-hidden="true">1</span><span>Главные ворота</span><span class="format" aria-hidden="true">PDF ↗</span></a></li>
+          <li><a class="site" href="./02-pokrovsky-cathedral.pdf" target="_blank" rel="noopener" aria-label="02. Покровский собор — открыть PDF в новой вкладке"><span class="number" aria-hidden="true">2</span><span>Покровский собор</span><span class="format" aria-hidden="true">PDF ↗</span></a></li>
+          <li><a class="lost" href="./03-wooden-assumption-church.pdf" target="_blank" rel="noopener" aria-label="03. Деревянная Успенская церковь — открыть PDF в новой вкладке"><span class="number" aria-hidden="true">3</span><span>Деревянная Успенская церковь</span><span class="format" aria-hidden="true">PDF ↗</span></a></li>
+          <li><a class="lost zone" href="./04-diocesan-center.pdf" target="_blank" rel="noopener" aria-label="04. Епархиальный центр — открыть PDF в новой вкладке"><span class="number" aria-hidden="true">4</span><span>Епархиальный центр</span><span class="format" aria-hidden="true">PDF ↗</span></a></li>
+          <li><a class="site" href="./05-assumption-church.pdf" target="_blank" rel="noopener" aria-label="05. Действующий Успенский храм — открыть PDF в новой вкладке"><span class="number" aria-hidden="true">5</span><span>Действующий Успенский храм</span><span class="format" aria-hidden="true">PDF ↗</span></a></li>
+          <li><a class="context" href="./06-bishops-burial-site.pdf" target="_blank" rel="noopener" aria-label="06. Архиерейское место — открыть PDF в новой вкладке"><span class="number" aria-hidden="true">6</span><span>Архиерейское место</span><span class="format" aria-hidden="true">PDF ↗</span></a></li>
+          <li><a class="context" href="./07-historic-pond.pdf" target="_blank" rel="noopener" aria-label="07. Исторический пруд — открыть PDF в новой вкладке"><span class="number" aria-hidden="true">7</span><span>Исторический пруд</span><span class="format" aria-hidden="true">PDF ↗</span></a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+</body>
+</html>
